@@ -1,25 +1,17 @@
 :root {
   color-scheme: light dark;
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --text: #1f2328;
-  --muted: #6e7781;
-  --border: #d8dee4;
-  --accent: #3b6ef5;
-  --danger: #d1242f;
+  --bg: light-dark(#f4f5f7, #0f1115);
+  --card: light-dark(#ffffff, #1a1d23);
+  --text: light-dark(#1f2328, #e6e8eb);
+  --muted: light-dark(#6e7781, #8b949e);
+  --border: light-dark(#d8dee4, #30363d);
+  --accent: light-dark(#3b6ef5, #6b93ff);
+  --on-accent: light-dark(#ffffff, #0f1115);
+  --danger: light-dark(#d1242f, #ff6b6b);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1115;
-    --card: #1a1d23;
-    --text: #e6e8eb;
-    --muted: #8b949e;
-    --border: #30363d;
-    --accent: #6b93ff;
-    --danger: #ff6b6b;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
@@ -49,7 +41,21 @@ input, button { font: inherit; color: inherit; }
 
 button { cursor: pointer; }
 
+.theme-toggle {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  padding: 4px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
 .add-form { display: flex; gap: 8px; }
+
+input::placeholder { color: var(--muted); opacity: 1; }
 
 input[type="text"] {
   flex: 1;
@@ -63,7 +69,7 @@ input[type="text"] {
 .add-form button {
   padding: 8px 16px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border: 0;
   border-radius: 8px;
 }

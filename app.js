@@ -1,6 +1,7 @@
 'use strict';
 
 const STORAGE_KEY = 'todos';
+const THEME_KEY = 'theme'; // index.html 的 inline script 也使用這個 key
 
 const form = document.querySelector('#add-form');
 const input = document.querySelector('#new-todo');
@@ -9,6 +10,8 @@ const empty = document.querySelector('#empty');
 const count = document.querySelector('#count');
 const clearButton = document.querySelector('#clear-completed');
 const filterButtons = document.querySelectorAll('[data-filter]');
+const themeToggle = document.querySelector('#theme-toggle');
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 let todos = load();
 let filter = 'all';
@@ -141,6 +144,30 @@ function render() {
   });
 }
 
+function currentTheme() {
+  return document.documentElement.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+}
+
+function renderThemeToggle() {
+  const isDark = currentTheme() === 'dark';
+  const label = isDark ? '切換為淺色' : '切換為深色';
+  themeToggle.textContent = label;
+  themeToggle.setAttribute('aria-label', `${label}主題，目前為${isDark ? '深色' : '淺色'}`);
+}
+
+themeToggle.addEventListener('click', () => {
+  const theme = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    console.error('無法儲存外觀設定', error);
+  }
+  renderThemeToggle();
+});
+
+darkQuery.addEventListener('change', renderThemeToggle);
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const title = input.value.trim();
@@ -166,4 +193,5 @@ window.addEventListener('storage', (event) => {
   render();
 });
 
+renderThemeToggle();
 render();
