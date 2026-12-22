@@ -6,7 +6,7 @@ context: |
 
   專案：單頁「待辦清單」網頁。
   技術：只用 HTML、CSS、原生 JavaScript；不使用框架、套件或 CDN，不建立 package.json。
-  檔案：index.html、styles.css、app.js。顏色一律使用 :root 裡的 CSS 變數。
+  檔案：index.html、style.css、app.js。顏色一律使用 :root 裡的 CSS 變數。
 
 rules:
   specs:
