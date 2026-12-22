@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>待辦清單</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>待辦清單</h1>
+
+    <form id="add-form" class="add-form">
+      <input id="new-todo" type="text" placeholder="要做什麼？" aria-label="新增待辦事項" autocomplete="off" maxlength="200">
+      <button type="submit">新增</button>
+    </form>
+
+    <nav class="filters" aria-label="篩選">
+      <button type="button" data-filter="all">全部</button>
+      <button type="button" data-filter="active">未完成</button>
+      <button type="button" data-filter="completed">已完成</button>
+    </nav>
+
+    <ul id="todo-list" class="todo-list"></ul>
+    <p id="empty" class="empty" hidden></p>
+
+    <footer class="footer">
+      <span id="count" aria-live="polite"></span>
+      <button type="button" id="clear-completed" class="link">清除已完成</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
