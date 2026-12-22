@@ -36,10 +36,16 @@ localStorage key 為 `theme`，值只接受 `light` 或 `dark`。inline script �
 ### 按鈕位置與樣式
 按鈕放在 `<main>` 之外，以 `position: absolute` 固定於頁面右上角；`body` 既有的 48px 上方留白足以容納，不會蓋住卡片。文字為「切換為深色」／「切換為淺色」，使用 `--text`、`--card`、`--border`。
 
+### 螢幕閱讀器資訊
+使用原生 `<button>`，`aria-label` 設為「切換為深色主題，目前為淺色」，深色時為「切換為淺色主題，目前為深色」，與按鈕文字在同一處一起更新。開頭保留畫面上的文字（「切換為深色」／「切換為淺色」），語音控制使用者照畫面唸也能按到。
+
+替代方案：`aria-pressed`——按鈕文字本身會變，再加「已按下」狀態容易讓人混淆。
+
 ### 對比修正
 新增 `--on-accent`：`light-dark(#ffffff, #0f1115)`（深色約 6.52:1），取代寫死的 `#fff`。輸入框 placeholder 指定為 `--muted`（深色約 5.49:1），不依賴瀏覽器預設色。其餘深色配色已達 4.5:1。
 
 ## Risks / Trade-offs
 
 - [`light-dark()` 需要 Chrome 123+、Firefox 120+、Safari 17.5+，更舊的瀏覽器顏色會失效] → 接受；若需支援舊瀏覽器，改用上述第一個替代方案。
+- [按下後有些螢幕閱讀器不會自動重讀新名稱] → 重新讀取按鈕即可取得新狀態；用 VoiceOver 手動確認。
 - [inline script 與 `app.js` 重複使用 key `theme`] → 僅兩處，改名時需一起改。
