@@ -14,7 +14,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <button type="button" id="theme-toggle" class="theme-toggle"></button>
+  <div class="theme-picker">
+    <label for="theme-select">主題</label>
+    <select id="theme-select" aria-describedby="theme-status" autocomplete="off">
+      <option value="light">淺色</option>
+      <option value="dark">深色</option>
+      <option value="system">跟隨系統</option>
+    </select>
+    <span id="theme-status" class="visually-hidden"></span>
+  </div>
 
   <main class="app">
     <h1>待辦清單</h1>

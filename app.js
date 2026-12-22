@@ -10,7 +10,8 @@ const empty = document.querySelector('#empty');
 const count = document.querySelector('#count');
 const clearButton = document.querySelector('#clear-completed');
 const filterButtons = document.querySelectorAll('[data-filter]');
-const themeToggle = document.querySelector('#theme-toggle');
+const themeSelect = document.querySelector('#theme-select');
+const themeStatus = document.querySelector('#theme-status');
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 let todos = load();
@@ -144,29 +145,25 @@ function render() {
   });
 }
 
-function currentTheme() {
-  return document.documentElement.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+function renderThemeStatus() {
+  const theme = document.documentElement.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
+  themeStatus.textContent = `目前為${theme === 'dark' ? '深色' : '淺色'}`;
 }
 
-function renderThemeToggle() {
-  const isDark = currentTheme() === 'dark';
-  const label = isDark ? '切換為淺色' : '切換為深色';
-  themeToggle.textContent = label;
-  themeToggle.setAttribute('aria-label', `${label}主題，目前為${isDark ? '深色' : '淺色'}`);
-}
-
-themeToggle.addEventListener('click', () => {
-  const theme = currentTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
+themeSelect.addEventListener('change', () => {
+  const theme = themeSelect.value;
+  if (theme === 'system') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
   try {
-    localStorage.setItem(THEME_KEY, theme);
+    if (theme === 'system') localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, theme);
   } catch (error) {
     console.error('無法儲存外觀設定', error);
   }
-  renderThemeToggle();
+  renderThemeStatus();
 });
 
-darkQuery.addEventListener('change', renderThemeToggle);
+darkQuery.addEventListener('change', renderThemeStatus);
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -193,5 +190,6 @@ window.addEventListener('storage', (event) => {
   render();
 });
 
-renderThemeToggle();
+themeSelect.value = document.documentElement.dataset.theme || 'system';
+renderThemeStatus();
 render();

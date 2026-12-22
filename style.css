@@ -37,20 +37,34 @@ body {
 
 h1 { margin: 0 0 16px; font-size: 1.6rem; }
 
-input, button { font: inherit; color: inherit; }
+input, button, select { font: inherit; color: inherit; }
 
 button { cursor: pointer; }
 
-.theme-toggle {
+.theme-picker {
   position: absolute;
   top: 8px;
   right: 16px;
-  padding: 4px 12px;
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.875rem;
+}
+
+.theme-picker select {
+  padding: 4px 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .add-form { display: flex; gap: 8px; }
