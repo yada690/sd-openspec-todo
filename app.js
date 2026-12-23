@@ -2,6 +2,8 @@
 
 const STORAGE_KEY = 'todos';
 const THEME_KEY = 'theme'; // index.html 的 inline script 也使用這個 key
+const FILTER_KEY = 'filter';
+const FILTERS = ['all', 'active', 'completed'];
 
 const form = document.querySelector('#add-form');
 const input = document.querySelector('#new-todo');
@@ -15,7 +17,7 @@ const themeStatus = document.querySelector('#theme-status');
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 let todos = load();
-let filter = 'all';
+let filter = loadFilter();
 let editingId = null;
 
 function load() {
@@ -33,6 +35,25 @@ function save() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   } catch (error) {
     console.error('無法儲存待辦事項', error);
+  }
+}
+
+function loadFilter() {
+  try {
+    const value = localStorage.getItem(FILTER_KEY);
+    return FILTERS.includes(value) ? value : 'all';
+  } catch {
+    return 'all';
+  }
+}
+
+// 只在本分頁改變篩選時寫入；若在 render() 寫入，舊分頁會蓋掉其他分頁選的值
+function setFilter(nextFilter) {
+  filter = nextFilter;
+  try {
+    localStorage.setItem(FILTER_KEY, filter);
+  } catch (error) {
+    console.error('無法儲存篩選設定', error);
   }
 }
 
@@ -170,13 +191,13 @@ form.addEventListener('submit', (event) => {
   const title = input.value.trim();
   if (!title) return;
   input.value = '';
-  if (filter === 'completed') filter = 'all';
+  if (filter === 'completed') setFilter('all');
   update([...todos, { id: createId(), title, completed: false }]);
 });
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    filter = button.dataset.filter;
+    setFilter(button.dataset.filter);
     render();
   });
 });
